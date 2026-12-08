@@ -58,8 +58,11 @@ function shuffle(list) {
   return a;
 }
 
-function newSession(mode) {
-  const ids = shuffle(state.questions.filter(isReady).map((q) => q.id)).slice(0, MODES[mode].size);
+/** A fresh session. Pass `sameIds` to retake an earlier set: same questions, new order. */
+function newSession(mode, sameIds = null) {
+  const ids = sameIds
+    ? shuffle(sameIds.filter((id) => isReady(state.byId.get(id))))
+    : shuffle(state.questions.filter(isReady).map((q) => q.id)).slice(0, MODES[mode].size);
   const s = { mode, ids, idx: 0, picks: {}, checked: {}, finished: false, elapsedMs: 0, timeUp: false };
   saveSession(s);
   return s;
@@ -383,6 +386,7 @@ function renderResults(mode) {
         <span>${t.correct} of ${out} correct${skipped ? `, ${skipped} not answered${timed ? " (counted as wrong)" : ""}` : ""}.${timeNote} The exam pass mark is about ${PASS_PCT}%.</span></div>
       <div class="test-actions" style="margin:1.5rem 0 0">
         <button class="btn" id="again">Start a new ${MODES[mode].label.toLowerCase()}</button>
+        ${s.finished ? `<button class="btn secondary" id="retake">Retake the same ${plural(s.ids.length, "question")}</button>` : ""}
         <a class="btn secondary" href="#/">Back to tests</a>
       </div>
       ${missed.length ? `<h2>Questions you missed (${missed.length})</h2><ul class="missed">${review}</ul>`
@@ -391,6 +395,7 @@ function renderResults(mode) {
     "home",
   );
   $("#again").addEventListener("click", () => { newSession(mode); location.hash = `#/test/${mode}`; });
+  $("#retake")?.addEventListener("click", () => { newSession(mode, s.ids); location.hash = `#/test/${mode}`; });
 }
 
 /* ================================================================ edit */

@@ -24,7 +24,7 @@ Open http://127.0.0.1:8000. The server only listens on your own machine; stop it
 - **Answering:** single-answer questions use radio buttons and "Choose two/three" questions use checkboxes. Press **Check answer** to see the correct answer and the explanation.
 - **Keyboard:** <kbd>A</kbd>–<kbd>F</kbd> pick an option, <kbd>Enter</kbd> checks or moves on, and <kbd>←</kbd> <kbd>→</kbd> move between questions.
 - **Exam timer:** in the exam simulation, the test ends by itself when the clock runs out. A picked answer counts even if you never pressed Check answer.
-- **Results:** a score against the roughly 72% pass mark, plus a list of the questions you missed with their explanations.
+- **Results:** a score against the roughly 72% pass mark, plus a list of the questions you missed with their explanations. **Retake the same questions** starts the test again with the same set in a new order, with a fresh timer in the exam simulation.
 
 A question only appears in tests when it has no warnings and exactly as many answers as it asks for. Everything else waits in the editor.
 
