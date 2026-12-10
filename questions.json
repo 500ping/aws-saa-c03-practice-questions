@@ -6345,14 +6345,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "C"
+    ],
+    "explanation": "A uses ECS tasks for something which makes no sense.\nB does not solve the reliable processing of orders\nC SQS for sending a message and processing it reliable\nD is like reinventing SQS with SNS and Lambda mumbo jumbo",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "no entry in answer file"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 196,
@@ -6377,14 +6377,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "TTL is the most suitable here.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "no entry in answer file"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 197,
@@ -6413,14 +6413,15 @@
       }
     ],
     "choose": 2,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "B",
+      "E"
+    ],
+    "explanation": "AWS Elastic Beanstalk in a multi-AZ configuration is an ideal platform for running the application. This is a PaaS service, and the developers only need to add the code. The deployment also provides the required high availability as a multi-AZ deployment will include Auto Scaling and Load Balancing.\n\nFor the database tier, AWS DMS can be used to migrate the database to an Amazon RDS managed database service using the Oracle DB engine. This requires a minimum of changes and provides high availability.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "no entry in answer file"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 198,
@@ -6445,14 +6446,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "No code or deployment changes means staying on Kubernetes (EKS); Fargate removes node management, and DocumentDB is the managed MongoDB-compatible database.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "no entry in answer file"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 199,
@@ -6477,14 +6478,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "B"
+    ],
+    "explanation": "Amazon Transcribe does speaker diarization (multiple speaker recognition) and writes transcripts that can sit in S3 for 7 years; Athena queries them in place with SQL.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "no entry in answer file"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 200,
@@ -6509,14 +6510,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "A Cognito user pool authorizer is built into API Gateway: it validates the user's token on every request with no custom Lambda code.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "no entry in answer file"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 201,
@@ -6733,14 +6734,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "An SQS queue in front of DynamoDB buffers the writes, so requests are kept instead of lost when DynamoDB throttles. DAX is a read cache and doesn't help writes; throttling at API Gateway would reject existing users' requests.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 208,
@@ -6829,14 +6830,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "Queues decouple the two tiers so no orders are lost, and scaling on backlog per instance (queue depth / instances) is the AWS-recommended way to scale SQS consumers.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 211,
@@ -7122,14 +7123,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "The stateful, in-memory app needs memory-optimized R5 instances, changed through CloudFormation. EC2 has no built-in memory metrics, so the CloudWatch agent is needed for custom metrics.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 220,
@@ -7291,14 +7292,15 @@
       }
     ],
     "choose": 2,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "C",
+      "E"
+    ],
+    "explanation": "Multivalue answer routing returns several healthy IPs at random (with health checks). Two instances in each of two AZs keeps capacity balanced if an AZ fails.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 225,
@@ -7653,14 +7655,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "C"
+    ],
+    "explanation": "Oracle to Aurora PostgreSQL is heterogeneous, so it needs the Schema Conversion Tool. Full load plus CDC keeps both databases in sync for months, and a memory-optimized replication instance handles the heavy read/write load. DataSync is for files, not databases.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 236,
@@ -8041,14 +8043,15 @@
       }
     ],
     "choose": 2,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "C",
+      "E"
+    ],
+    "explanation": "Before creating an RDS MySQL read replica, automatic backups must be on (retention > 0), and AWS recommends letting long-running transactions finish first.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 248,
@@ -8213,7 +8216,7 @@
   {
     "id": 253,
     "topic": 1,
-    "question": "A solutions architect has created two IAM policies: Policy1 and Policy2. Both policies are attached to an IAM group.\nPolicy 1\n{\n\"Version\": \"2012-10-17\", \"Statement\": [\n{\n\"Effect\": \"Allow\",\n\"Action\": [\n\"iam:Get*\",\n\"iam:List\"\",\n\"kms:List*\",\n\"ec2:*\",\n\"ds:*\",\n\"logs:Get*\",\n\"logs:Describe\"\"\n]\n\"Resource\": \"\n}\nPolicy 2\n{\n\"Version\": \"2012-10-17\",\n\"Statement\": [\n{\n\"Effect\": \"Deny\",\n\"Action\": \"ds:Delete*\"\n\"Resource\": \"*\"\n]\nA cloud engineer is added as an IAM user to the IAM group. Which action will the cloud engineer be able to perform?",
+    "question": "A solutions architect has created two IAM policies: Policy1 and Policy2. Both policies are attached to an IAM group.\n\nPolicy1:\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"iam:Get*\",\n        \"iam:List*\",\n        \"kms:List*\",\n        \"ec2:*\",\n        \"ds:*\",\n        \"logs:Get*\",\n        \"logs:Describe*\"\n      ],\n      \"Resource\": \"*\"\n    }\n  ]\n}\n\nPolicy2:\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": \"ds:Delete*\",\n      \"Resource\": \"*\"\n    }\n  ]\n}\n\nA cloud engineer is added as an IAM user to the IAM group. Which action will the cloud engineer be able to perform?",
     "options": [
       {
         "key": "A",
@@ -8236,13 +8239,11 @@
     "answer": [
       "C"
     ],
-    "explanation": null,
+    "explanation": "Policy1 allows ec2:*, so terminating EC2 instances is allowed. IAM only allows Get/List, logs only allows Get/Describe, and Policy2 explicitly denies ds:Delete* (deleting directories).",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "contains text OCR'd from an image in the PDF; check formatting"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 254,
@@ -8368,14 +8369,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "A"
+    ],
+    "explanation": "A CloudWatch metric stream sends Auto Scaling metrics to Kinesis Data Firehose and on to S3 in near-real time. It is serverless and doesn't touch instance launches, unlike a bootstrap script.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 258,
@@ -9220,14 +9221,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "FSx for NetApp ONTAP serves the same data over both NFS (Linux) and SMB (Windows), so one file system replaces the two synchronized ones with no code changes.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 284,
@@ -9710,14 +9711,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "C"
+    ],
+    "explanation": "Subnets can't span AZs, so you need one subnet per AZ. The Auto Scaling group spreads instances across both, and RDS Multi-AZ gives the database a standby in the second AZ.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 299,
@@ -10039,14 +10040,15 @@
       }
     ],
     "choose": 2,
-    "answer": [],
-    "explanation": null,
-    "important": false,
-    "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
+    "answer": [
+      "B",
+      "C"
     ],
-    "edited": false
+    "explanation": "Trusted Advisor in the consolidated billing (payer) account shows Reserved Instance recommendations across all linked accounts. The instances have run On-Demand for 90 days, so the RDS Reserved Instance Optimization check finds the savings.",
+    "important": false,
+    "disputed": true,
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 309,
@@ -10135,14 +10137,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "C"
+    ],
+    "explanation": "SNS fan-out to SQS with message filtering routes each quote type to its own durable queue. Messages aren't lost and can wait up to the queue's retention (well over 24 hours), and it needs little maintenance.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 312,
@@ -10263,14 +10265,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "Amazon Inspector is the vulnerability scanner for EC2. GuardDuty does threat detection, Macie finds sensitive data in S3, and Shield protects against DDoS.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 316,
@@ -10657,14 +10659,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "A"
+    ],
+    "explanation": "AWS Network Firewall can filter outbound traffic by domain name (domain list rule groups). Security groups can't use URLs, and WAF and ALB only handle inbound traffic.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 328,
@@ -11105,14 +11107,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "Lake Formation blueprints ingest the Aurora data into the data lake, Lake Formation enforces column-level permissions, and QuickSight reads it through Athena.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 342,
@@ -11925,14 +11927,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
-    "important": false,
-    "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
+    "answer": [
+      "D"
     ],
-    "edited": false
+    "explanation": "API Gateway usage plans with API keys can gate premium API stages or methods to subscribers with almost no custom code.",
+    "important": false,
+    "disputed": true,
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 367,
@@ -12125,13 +12127,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Each geographic code maps to a single image/row — a simple key-value access pattern — and updates arrive in spiky bursts during disasters. DynamoDB is built for exactly that: high, unpredictable write throughput with simple key lookups, scaling more cost-effectively than a relational Oracle-on-RDS table for this access pattern.",
+    "explanation": "Each geographic code maps to a single image/row — a simple key-value access pattern — and updates arrive in spiky bursts during disasters. Images go in S3, and DynamoDB holds geographic code -> S3 URL. That scales for bursty writes more cost-effectively than Oracle on RDS, and big images don't fit DynamoDB's 400 KB item limit.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file labels it B, but its text is closer to option D"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 373,
@@ -12709,14 +12709,15 @@
       }
     ],
     "choose": 2,
-    "answer": [],
-    "explanation": null,
-    "important": false,
-    "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
+    "answer": [
+      "B",
+      "D"
     ],
-    "edited": false
+    "explanation": "Session data has to live outside the instances to be durable: DynamoDB, or ElastiCache for Redis (replication and persistence). Sticky sessions only pin a user to an instance and lose the session if the instance goes away.",
+    "important": false,
+    "disputed": true,
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 391,
@@ -13093,14 +13094,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "A"
+    ],
+    "explanation": "Kinesis Data Streams keeps records for 24 hours by default, but the data is read only every other day, so records expire before they're consumed. Raise the retention period.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 403,
@@ -13487,14 +13488,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "B"
+    ],
+    "explanation": "An S3 File Gateway gives the business system an SMB/NFS share that writes files straight to S3 in near-real time, with no scripts or schedules to manage.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 415,
@@ -13588,14 +13589,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "C"
+    ],
+    "explanation": "A Compute Savings Plan covers both EC2 and Lambda, while an EC2 Instance Savings Plan doesn't cover Lambda. Lambda needs to be attached to the private subnet to reach the instances directly with low latency.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 418,
@@ -13660,13 +13661,11 @@
       "A",
       "C"
     ],
-    "explanation": "\"Default EBS encryption\" is a per-account, per-Region setting — it cannot be configured centrally from the Organizations management account (ruling out the old option E). It has to be set in each member account instead, paired with the SCP (C) as a guardrail that blocks anyone who creates a volume without encryption regardless.",
+    "explanation": "Default EBS encryption is a per-account, per-Region setting turned on in the EC2 console; it can't be set centrally from the Organizations management account. Pair it with an SCP on the root OU that denies ec2:CreateVolume when ec2:Encrypted is false, which also binds root users.",
     "important": false,
-    "disputed": false,
-    "warnings": [
-      "answer file labels it A, but its text is closer to option E"
-    ],
-    "edited": false
+    "disputed": true,
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 420,
@@ -13767,7 +13766,7 @@
   {
     "id": 423,
     "topic": 1,
-    "question": "A solutions architect wants to use the following JSON text as an identity-based policy to grant specific permissions:\n{ \"Statement\": [\n{\n\"Action\": [\n\"ssm:ListDocuments\",\n\"ssm:GetDocument\"\n],\n\"Effect\": \"Allow\",\n\"Resource\": \"*\",\n\"Sid\": \"\"\n}\n],\n\"Version\": \"2012-10-17\"\nWhich IAM principals can the solutions architect attach this policy to? (Choose two.)",
+    "question": "A solutions architect wants to use the following JSON text as an identity-based policy to grant specific permissions:\n\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"ssm:ListDocuments\",\n        \"ssm:GetDocument\"\n      ],\n      \"Resource\": \"*\"\n    }\n  ]\n}\n\nWhich IAM principals can the solutions architect attach this policy to? (Choose two.)",
     "options": [
       {
         "key": "A",
@@ -13791,15 +13790,15 @@
       }
     ],
     "choose": 2,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "A",
+      "B"
+    ],
+    "explanation": "Identity-based policies attach to IAM identities: users, groups and roles. Organizations, ECS resources and EC2 resources aren't IAM principals that take identity policies.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "contains text OCR'd from an image in the PDF; check formatting",
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 424,
@@ -13964,7 +13963,7 @@
   {
     "id": 429,
     "topic": 1,
-    "question": "The following IAM policy is attached to an IAM group. This is the only policy applied to the group.\n\"Version\": \"2012-10-17\",\n\"Statement\": [\n\"Sid\": \"1\",\n\"Effect\": \"Allow\",\n\"Action\": \"ec2:*\",\n\"Resource\": \"*\",\n\"Condition\": {\n\"StringEquals\": {\n\"ec2:Region\": \"us-east-1\"\n}\n}\n\"Sid\": \"2\",\n\"Effect\": \"Deny\",\n\"Action\": [\n\"ec2:StopInstances\",\n\"ec2:TerminateInstances\"\n],\n\"Resource\": \"*\",\n\"Condition\": [\n\"BoolIfExists\": {\"aws:MultiFactorAuthPresent\": false}\nWhat are the effective IAM permissions of this policy for group members?",
+    "question": "The following IAM policy is attached to an IAM group. This is the only policy applied to the group.\n\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"1\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"ec2:*\",\n      \"Resource\": \"*\",\n      \"Condition\": {\n        \"StringEquals\": {\n          \"ec2:Region\": \"us-east-1\"\n        }\n      }\n    },\n    {\n      \"Sid\": \"2\",\n      \"Effect\": \"Deny\",\n      \"Action\": [\n        \"ec2:StopInstances\",\n        \"ec2:TerminateInstances\"\n      ],\n      \"Resource\": \"*\",\n      \"Condition\": {\n        \"BoolIfExists\": {\n          \"aws:MultiFactorAuthPresent\": false\n        }\n      }\n    }\n  ]\n}\n\nWhat are the effective IAM permissions of this policy for group members?",
     "options": [
       {
         "key": "A",
@@ -13984,15 +13983,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "Statement 1 allows all EC2 actions only in us-east-1. Statement 2 denies Stop/Terminate unless MFA is present. So members can do anything in us-east-1, and stop or terminate there only with MFA.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "contains text OCR'd from an image in the PDF; check formatting",
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 430,
@@ -14150,14 +14148,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "A"
+    ],
+    "explanation": "A running Auto Scaling group and load balancer in the DR Region, DynamoDB global tables, and Route 53 DNS failover give the least downtime with no custom code. CloudFormation-on-demand adds launch time, and a Lambda-based switch is custom code.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 435,
@@ -15546,36 +15544,34 @@
   {
     "id": 477,
     "topic": 1,
-    "question": "A group requires permissions to list an Amazon S3 bucket and delete objects from that bucket. An administrator has created the following IAM policy to provide access to the bucket and applied that policy to the group. The group is not able to delete objects in the bucket. The company follows least-privilege access rules.\n{\n\"Version\": \"2012-10-17\",\n\"Statement\": [\n{\n\"Action\": [\n\"s3:ListBucket\",\n\"s3:DeleteObject\"\n],\n\"Resource\": [\n\"arn:aws:s3:::bucket-name\"\n],\n\"Effect\": \"Allow\"\n}\n]\n}\nWhich statement should a solutions architect add to the policy to correct bucket access?\n\"Action\": [\n\"s3:*Object\"\n],",
+    "question": "A group requires permissions to list an Amazon S3 bucket and delete objects from that bucket. An administrator has created the following IAM policy to provide access to the bucket and applied that policy to the group. The group is not able to delete objects in the bucket. The company follows least-privilege access rules.\n\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Action\": [\n        \"s3:ListBucket\",\n        \"s3:DeleteObject\"\n      ],\n      \"Resource\": [\n        \"arn:aws:s3:::bucket-name\"\n      ],\n      \"Effect\": \"Allow\"\n    }\n  ]\n}\n\nWhich statement should a solutions architect add to the policy to correct bucket access?",
     "options": [
       {
         "key": "A",
-        "text": "\"Resource\": [\n\"arn:aws:s3:::bucket-name/*\"\n],\n\"Effect\": \"Allow\"\n\"Action\": [\n\"s3:*\"\n],"
+        "text": "{\n  \"Action\": [\n    \"s3:*Object\"\n  ],\n  \"Resource\": [\n    \"arn:aws:s3:::bucket-name/*\"\n  ],\n  \"Effect\": \"Allow\"\n}"
       },
       {
         "key": "B",
-        "text": "\"Resource\": [\n\"arn:aws:s3:::bucket-name/*\"\n],\n\"Effect\": \"Allow\"\n\"Action\": [\n\"s3:DeleteObject\"\n],"
+        "text": "{\n  \"Action\": [\n    \"s3:*\"\n  ],\n  \"Resource\": [\n    \"arn:aws:s3:::bucket-name/*\"\n  ],\n  \"Effect\": \"Allow\"\n}"
       },
       {
         "key": "C",
-        "text": "\"Resource\": [\n\"arn:aws:s3:::bucket-name*\"\n],\n\"Effect\": \"Allow\"\n\"Action\": [\n\"s3:DeleteObject\"\n],"
+        "text": "{\n  \"Action\": [\n    \"s3:DeleteObject\"\n  ],\n  \"Resource\": [\n    \"arn:aws:s3:::bucket-name*\"\n  ],\n  \"Effect\": \"Allow\"\n}"
       },
       {
         "key": "D",
-        "text": "\"Resource\": [\n\"arn:aws:s3:::bucket-name/*\"\n],\n\"Effect\": \"Allow\""
+        "text": "{\n  \"Action\": [\n    \"s3:DeleteObject\"\n  ],\n  \"Resource\": [\n    \"arn:aws:s3:::bucket-name/*\"\n  ],\n  \"Effect\": \"Allow\"\n}"
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "s3:DeleteObject acts on objects, so the resource must be the object ARN arn:aws:s3:::bucket-name/*. Granting only that action is least privilege; s3:* and s3:*Object grant too much, and bucket-name* also matches other buckets.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "contains text OCR'd from an image in the PDF; check formatting",
-      "options are images in the PDF; OCR text may be split across options wrongly",
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 478,
@@ -16021,14 +16017,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "A"
+    ],
+    "explanation": "Standard queues give at-least-once delivery and cost less than FIFO. With SSE-KMS, the Lambda execution role needs kms:Decrypt to read the messages.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 492,
@@ -16107,7 +16103,7 @@
   {
     "id": 494,
     "topic": 1,
-    "question": "A company uses Amazon EC2 instances to host its internal systems. As part of a deployment operation, an administrator tries to use the AWS CLI to terminate an EC2 instance. However, the administrator receives a 403 (Access Denied) error message.\nThe administrator is using an IAM role that has the following IAM policy attached:\n{\n\"Version\": \"2012-10-17\",\n\"Statement\": [\n{\n\"Effect\": \"Allow\",\n\"Action\": [\"ec2:TerminateInstances\"],\n\"Resource\": [\"*\"]\n} ,\n{\n\"Effect\": \"Deny\",\n\"Action\": [\"ec2:TerminateInstances\"],\n\"Condition\": {\n\"NotIpAddress\": {\n\"aws:SourceIp\": [\n\"192.0.2.0/24\",\n\"203.0.113.0/24\"\n]\n}\n}\n\"Resource\": [\"*\"]\n}\n]\n}\nWhat is the cause of the unsuccessful request?",
+    "question": "A company uses Amazon EC2 instances to host its internal systems. As part of a deployment operation, an administrator tries to use the AWS CLI to terminate an EC2 instance. However, the administrator receives a 403 (Access Denied) error message.\nThe administrator is using an IAM role that has the following IAM policy attached:\n\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\"ec2:TerminateInstances\"],\n      \"Resource\": [\"*\"]\n    },\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": [\"ec2:TerminateInstances\"],\n      \"Condition\": {\n        \"NotIpAddress\": {\n          \"aws:SourceIp\": [\n            \"192.0.2.0/24\",\n            \"203.0.113.0/24\"\n          ]\n        }\n      },\n      \"Resource\": [\"*\"]\n    }\n  ]\n}\n\nWhat is the cause of the unsuccessful request?",
     "options": [
       {
         "key": "A",
@@ -16130,13 +16126,11 @@
     "answer": [
       "D"
     ],
-    "explanation": null,
+    "explanation": "The Deny statement applies when the source IP is NOT in 192.0.2.0/24 or 203.0.113.0/24. An explicit deny beats the allow, so the request came from another address.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "contains text OCR'd from an image in the PDF; check formatting"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 495,
@@ -17252,14 +17246,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "D"
+    ],
+    "explanation": "Transfer Family gives a managed FTP endpoint that writes to S3. S3 event notifications invoke Lambda per file as it arrives, 3-8 minutes fits Lambda's 15-minute limit, and Lambda deletes the file afterwards. Transfer Family can't write to EBS.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 529,
@@ -17614,14 +17608,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "C"
+    ],
+    "explanation": "AWS Elastic Disaster Recovery replicates block-level changes continuously (RPO of seconds) to low-cost staging and launches recovery instances in minutes, which meets the 60-minute RTO cheaply. Enterprise active/active is expensive.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 540,
@@ -17756,14 +17750,15 @@
       }
     ],
     "choose": 2,
-    "answer": [],
-    "explanation": null,
-    "important": false,
-    "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
+    "answer": [
+      "A",
+      "E"
     ],
-    "edited": false
+    "explanation": "Savings Plan sharing needs the accounts in one organization: create it in the account that owns the Savings Plan and invite the others. Discount sharing is then turned on from the management account's billing preferences. RAM can't share Savings Plans.",
+    "important": false,
+    "disputed": true,
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 544,
@@ -18603,14 +18598,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "A"
+    ],
+    "explanation": "EventBridge publishes metrics in the AWS/Events namespace, such as TriggeredRules, Invocations and FailedInvocations. Those show whether the rule matched and the target was invoked.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 570,
@@ -18987,14 +18982,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "B"
+    ],
+    "explanation": "To keep at least two instances running if an AZ fails, run two On-Demand instances in each of two AZs (minimum four). Spot instances can be interrupted, so they don't guarantee capacity.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 582,
@@ -19581,14 +19576,16 @@
       }
     ],
     "choose": 3,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "A",
+      "C",
+      "F"
+    ],
+    "explanation": "On Outposts the customer provides power, network connectivity and physical security of the site, and plans spare capacity for failures and maintenance. AWS manages the hypervisor and services, the rack hardware, and physical maintenance.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 600,
@@ -19869,14 +19866,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "A"
+    ],
+    "explanation": "AWS WAF on the ALB with an IP set rule can hold thousands of addresses (an IP set takes up to 10,000). Network ACLs are limited to a few dozen rules, and an ALB has no Lambda authorizer.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 609,
@@ -20844,14 +20841,14 @@
       }
     ],
     "choose": 1,
-    "answer": [],
-    "explanation": null,
+    "answer": [
+      "A"
+    ],
+    "explanation": "A Lambda function that generates S3 presigned URLs gives employees secure, time-limited access without IAM users or infrastructure to manage.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file entry has no answer"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 639,
@@ -21438,13 +21435,11 @@
     "answer": [
       "D"
     ],
-    "explanation": "Standard-IA is cost-effective for rarely accessed images. Static websites simplify delivery.\nEBS/EFS (Options A/B) are expensive and lack S3’s durability.",
+    "explanation": "Each image is read only once or twice a year, so S3 Standard-IA is cheapest. It is still highly available across multiple AZs and can serve a static website directly. EBS/EFS with EC2 cost more and are less durable than S3.",
     "important": false,
     "disputed": false,
-    "warnings": [
-      "answer file labels it D, but its text is closer to option C"
-    ],
-    "edited": false
+    "warnings": [],
+    "edited": true
   },
   {
     "id": 657,
