@@ -54,6 +54,18 @@ The PDF, the original solutions and the scripts that built `questions.json` (Tex
 
 ### PythonAnywhere
 
+**With the deploy script:** create an API token (**Account** → **API Token**) and put it in `.env`:
+
+```
+PYTHONANYWHERE_USERNAME=yourname
+PYTHONANYWHERE_API_TOKEN=...
+PYTHONANYWHERE_HOST=www.pythonanywhere.com   # or eu.pythonanywhere.com
+```
+
+Then run `python3 deploy_pythonanywhere.py`. It uploads the app to `~/saa-quiz`, creates the web app if there isn't one, writes its WSGI file, turns on Force HTTPS and reloads. Run it again after any change to redeploy. It replaces the WSGI file of an existing `yourname.pythonanywhere.com` web app, so don't use it if that domain already runs something else.
+
+**By hand:**
+
 1. **Get the code.** Open a **Bash console** on PythonAnywhere and clone this branch:
 
    ```bash
