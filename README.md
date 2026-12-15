@@ -1,13 +1,13 @@
 # AWS SAA-C03 practice questions
 
-684 practice questions for the AWS Certified Solutions Architect – Associate (SAA-C03) exam, turned into a JSON database and a local quiz app. You can take timed mock exams in the app, and fix or fill in answers as you go.
+684 practice questions for the AWS Certified Solutions Architect – Associate (SAA-C03) exam, with a quiz app you can run locally or deploy. You can take timed mock exams in the app, and fix or fill in answers as you go.
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/). It installs Python 3.12 and the dependencies on first run.
+You need Python 3.12 or later. There are no dependencies to install.
 
 ```bash
-uv run quiz_server.py
+python3 quiz_server.py   # or: uv run quiz_server.py
 ```
 
 Open http://127.0.0.1:8000. The server only listens on your own machine; stop it with Ctrl+C.
@@ -32,53 +32,36 @@ A question only appears in tests when it has no warnings and exactly as many ans
 
 **Fix questions** (or "Fix this question" during a test) opens the editor. Search by number (`207` or `#207`) or by any words from the question, options or explanation. Filter by *Needs attention*, *No answer*, *Edited by you* or *All questions*.
 
-You can change the question, the options, which options are correct, how many answers to pick, the explanation, and the *important* and *disputed* flags. **Save and go to next** writes straight to `questions.json` and moves to the next question in the list. Clearing a question's warnings when you save puts it into tests.
+You can change the question, the options, which options are correct, how many answers to pick, the explanation, and the *important* and *disputed* flags. **Save and go to next** saves the change and moves to the next question in the list. Clearing a question's warnings when you save puts it into tests.
+
+Edits are saved in your browser's local storage, not on the server. Only you see them, in that browser, and `questions.json` never changes. **Reset to original** on an edited question brings back the version from `questions.json`, and **Reset all** next to the list undoes every edit at once. Clearing the browser's site data also removes them.
+
+To change the questions for everyone, edit `questions.json` itself and deploy it.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `AWS Certified Solutions Architect Associate SAA-C03.pdf` | The original questions (249 pages) |
-| `AWS SAA-03 Solution.txt` | The original hand-written answers and explanations |
-| `questions.txt` | Text of the PDF, read with Amazon Textract |
-| `questions.json` | The question database the quiz uses |
-| `ocr_questions.py` | PDF → `questions.txt` (Amazon Textract) |
-| `build_db.py` | `questions.txt` + answers + PDF → `questions.json` |
-| `quiz_server.py`, `web/` | The quiz app |
+| `quiz_server.py` | The server: serves `web/` and the question API. Python standard library only. |
+| `web/` | The quiz app (plain HTML, CSS and JavaScript) |
+| `questions.json` | The question database |
 
-## Rebuilding the data
+The PDF, the original solutions and the scripts that built `questions.json` (Textract OCR and the merge) are on the `main` branch.
 
-You only need this when `questions.json` doesn't exist yet or the source files change.
+## Deploying
 
-### 1. Read the PDF with Textract
-
-Put AWS credentials allowed to call `textract:DetectDocumentText` in a `.env` file. It is git-ignored.
-
-```
-AWS_ACCESS_KEY_ID=...
-AWS_SECRET_ACCESS_KEY=...
-AWS_REGION=us-east-1
-```
+The app is one Python process with no dependencies, so any host that can run Python 3.12 works (a VM, a container, Render, Fly.io, Railway and so on).
 
 ```bash
-uv run ocr_questions.py              # all pages, 5 at a time
-uv run ocr_questions.py --pages 1-5  # try a few pages first
+python3 quiz_server.py --host 0.0.0.0
 ```
 
-Textract charges about $1.50 per 1,000 pages, so the whole PDF costs about $0.40. Each page's result is cached in `textract_cache/`, so a re-run only sends pages that aren't cached yet (`--force` sends them all again).
+| Option | Environment variable | Default | Meaning |
+| --- | --- | --- | --- |
+| `--host` | `HOST` | `127.0.0.1` | Address to listen on. Use `0.0.0.0` on a server or in a container. |
+| `--port` | `PORT` | `8000` | Port to listen on. Most hosting platforms set `PORT` for you. |
 
-### 2. Build the database
-
-```bash
-uv run build_db.py
-```
-
-It runs in a few seconds and prints a summary of anything it wasn't sure about. Questions you have saved in the editor (`"edited": true`) are kept as they are, so a rebuild never undoes your fixes.
-
-How it combines the sources:
-
-- **Question text** is merged word by word from two sources. The PDF's own text layer has every printed word spelled correctly, but misses text inside images. Textract reads the images, such as IAM policy JSON, but misreads some words and loses the words hidden under the page watermark. Where both cover the same words the PDF text wins, and image-only lines come from Textract.
-- **Answers** come from the hand-written solutions file. Its format varies a lot: `12]`, `12.` and `IMP>>>12.` headers, some with wrong numbers, and answers written as `D. <text>`, `ans- <text>`, `Answer: B) <summary>` or "D and E". Each entry is matched to its question by text rather than by number. The letter written in the file decides the answer.
+The server only reads files, so it is safe to put online. Test progress and question edits are kept in each visitor's own browser, so visitors never see or overwrite each other's work.
 
 ## Data format
 
@@ -105,18 +88,10 @@ How it combines the sources:
 | `choose` | How many answers the question asks for |
 | `answer` | Correct option keys; empty when no answer is known yet |
 | `explanation` | Text, or `null` when there is none |
-| `important` | Marked `IMP>>>` in the original solutions |
+| `important` | Marked important in the original solutions |
 | `disputed` | The answer is contested (e.g. Q127) |
-| `warnings` | Import problems that need a human look; the question stays out of tests until they are cleared |
-| `edited` | Saved from the quiz editor; kept on rebuild |
-
-## Known gaps in the source
-
-- **No answers at all:** questions 191–200 aren't in the solutions file.
-- **Answer missing:** in the original file, about 40 more entries leave the answer blank or list every option without picking one.
-- **Images:** a handful of questions show their IAM policy as an image. The Textract version of that text can contain small misreads, such as `"iam:List"` instead of `"iam:List*"`.
-
-Questions like these start with warnings and only appear in tests once you've fixed them in the editor.
+| `warnings` | Problems that need a human look; the question stays out of tests until they are cleared |
+| `edited` | Changed by hand after the import. The app ignores this field and marks a question *Edited* only when it has a local edit in your browser. |
 
 ## Credits and disclaimer
 

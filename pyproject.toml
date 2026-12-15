@@ -1,10 +1,6 @@
 [project]
-name = "aws-saa-ocr"
+name = "saa-c03-quiz"
 version = "0.1.0"
-requires-python = ">=3.12,<3.13"
-dependencies = [
-    "boto3>=1.44.19",
-    "pillow>=13.0.0",
-    "pypdfium2>=5.15.2",
-    "python-dotenv>=1.2.4",
-]
+description = "Quiz app for AWS SAA-C03 practice questions"
+requires-python = ">=3.12"
+dependencies = []

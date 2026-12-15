@@ -2,7 +2,7 @@
 
 /* ================================================================ data */
 
-const state = { questions: [], byId: new Map(), keyHandler: null, timer: null, flush: null };
+const state = { questions: [], byId: new Map(), original: new Map(), keyHandler: null, timer: null, flush: null };
 
 const MODES = {
   full: { label: "Full test", size: Infinity },
@@ -38,10 +38,43 @@ function exclusionReasons(q) {
 }
 const isReady = (q) => exclusionReasons(q).length === 0;
 
+/* Edits are kept in this browser only, as whole question records keyed by id,
+   laid over the server's questions.json. Removing one restores the original. */
+const EDITS_KEY = "saa-quiz:edits";
+
+function loadEdits() {
+  try {
+    const edits = JSON.parse(localStorage.getItem(EDITS_KEY));
+    return edits && typeof edits === "object" ? edits : {};
+  } catch {
+    return {};
+  }
+}
+
+function storeEdits(edits) {
+  if (Object.keys(edits).length) localStorage.setItem(EDITS_KEY, JSON.stringify(edits));
+  else localStorage.removeItem(EDITS_KEY);
+}
+
+/** The question as this browser sees it: the original, or the local edit of it. */
+function withEdit(id, edits) {
+  const original = state.original.get(id);
+  const edit = edits[id];
+  return edit ? { ...original, ...edit, id, edited: true } : { ...original, edited: false };
+}
+
+function setQuestion(q) {
+  state.questions[state.questions.findIndex((x) => x.id === q.id)] = q;
+  state.byId.set(q.id, q);
+}
+
 async function loadQuestions() {
   const res = await fetch("/api/questions", { cache: "no-store" });
   if (!res.ok) throw new Error(`The server answered ${res.status} when loading questions.`);
-  state.questions = await res.json();
+  const originals = await res.json();
+  state.original = new Map(originals.map((q) => [q.id, q]));
+  const edits = loadEdits();
+  state.questions = originals.map((q) => withEdit(q.id, edits));
   state.byId = new Map(state.questions.map((q) => [q.id, q]));
 }
 
@@ -149,7 +182,7 @@ function renderHome() {
           <span class="oval" aria-hidden="true">D</span>
           <div>
             <h2>Fix questions</h2>
-            <p>Search by number or text to correct a question or fill in a missing answer.${broken ? ` ${broken} need attention.` : ""}</p>
+            <p>Search by number or text to correct a question or fill in a missing answer. Your changes are saved in this browser only.${broken ? ` ${broken} need attention.` : ""}</p>
             <div class="actions"><a class="btn secondary" href="#/edit">Open the editor</a></div>
           </div>
         </li>
@@ -436,7 +469,8 @@ function renderEdit(id) {
   setView(
     `<section>
       <h1>Fix questions</h1>
-      <p class="lede">${attention ? `${plural(attention, "question")} are kept out of tests until they have a full answer and no warnings.` : "Every question is ready for tests."}</p>
+      <p class="lede">${attention ? `${plural(attention, "question")} are kept out of tests until they have a full answer and no warnings.` : "Every question is ready for tests."}
+        Changes are saved in this browser only; nobody else sees them, and Reset brings back the original.</p>
       <div class="edit-layout">
         <div>
           <div class="search" role="search">
@@ -449,6 +483,7 @@ function renderEdit(id) {
             </select>
           </div>
           <p class="result-count" id="count"></p>
+          <p class="reset-all" id="resetall"></p>
           <ul class="qlist" id="list"></ul>
         </div>
         <div class="editor" id="editor"></div>
@@ -478,6 +513,11 @@ function drawList() {
         <span class="tags">${tagsFor(q)}</span></button></li>`)
     .join("");
   $$("#list button").forEach((b) => b.addEventListener("click", () => selectQuestion(Number(b.dataset.id))));
+  const edited = state.questions.filter((q) => q.edited).length;
+  $("#resetall").innerHTML = edited
+    ? `${plural(edited, "question")} edited in this browser. <button class="btn quiet" id="resetallbtn">Reset all</button>`
+    : "";
+  $("#resetallbtn")?.addEventListener("click", resetAll);
 }
 
 function selectQuestion(id) {
@@ -576,6 +616,7 @@ function drawEditor() {
     <div class="save-bar">
       <button class="btn" id="save" ${errors.length ? "disabled" : ""}>Save and go to next</button>
       <button class="btn secondary" id="revert" ${d.dirty ? "" : "disabled"}>Discard changes</button>
+      ${q.edited ? `<button class="btn quiet" id="reset">Reset to original</button>` : ""}
     </div>`;
 
   const grow = (t) => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };
@@ -616,6 +657,30 @@ function drawEditor() {
   $("#clearw")?.addEventListener("change", (e) => { d.clearWarnings = e.target.checked; touch(); });
   $("#revert").addEventListener("click", () => { editState.draft = makeDraft(q); drawEditor(); });
   $("#save").addEventListener("click", () => saveDraft(q));
+  $("#reset")?.addEventListener("click", () => resetQuestion(q.id));
+}
+
+function resetQuestion(id) {
+  if (!confirm(`Reset #${id} to the original version? Your edits to it are removed.`)) return;
+  const edits = loadEdits();
+  delete edits[id];
+  storeEdits(edits);
+  setQuestion(withEdit(id, edits));
+  editState.draft = null;
+  drawList();
+  drawEditor();
+  toast(`#${id} is back to the original.`);
+}
+
+function resetAll() {
+  const ids = state.questions.filter((q) => q.edited).map((q) => q.id);
+  if (!confirm(`Reset all ${plural(ids.length, "edited question")} to the original versions? Every edit made in this browser is removed.`)) return;
+  storeEdits({});
+  ids.forEach((id) => setQuestion(withEdit(id, {})));
+  editState.draft = null;
+  drawList();
+  drawEditor();
+  toast(`${plural(ids.length, "question")} reset to the original.`);
 }
 
 function problemsHtml(errors, notes) {
@@ -623,7 +688,7 @@ function problemsHtml(errors, notes) {
     + (notes.length ? `<ul class="form-notes">${notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : "");
 }
 
-async function saveDraft(q) {
+function saveDraft(q) {
   const d = editState.draft;
   const body = {
     id: q.id,
@@ -636,15 +701,11 @@ async function saveDraft(q) {
     disputed: d.disputed,
     warnings: d.clearWarnings ? [] : d.warnings,
   };
-  $("#save").disabled = true;
   try {
-    const res = await fetch(`/api/questions/${q.id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || `The server answered ${res.status}.`);
+    const edits = loadEdits();
+    edits[q.id] = body;
+    storeEdits(edits); // throws if the browser's storage is full
+    const data = withEdit(q.id, edits);
     // Work out the next question from the list as it was before saving: the
     // saved question may drop out of "Needs attention" once it is fixed.
     // A number search lists only that question, so continue through the filter instead.
@@ -653,9 +714,7 @@ async function saveDraft(q) {
     const pos = before.findIndex((x) => x.id === q.id);
     const next = (pos >= 0 ? before[pos + 1] : null) || before.find((x) => x.id > q.id);
 
-    const i = state.questions.findIndex((x) => x.id === q.id);
-    state.questions[i] = data;
-    state.byId.set(q.id, data);
+    setQuestion(data);
     editState.draft = null;
     const status = isReady(data) ? "now in tests" : "still kept out of tests";
     if (next) {
@@ -670,7 +729,6 @@ async function saveDraft(q) {
       toast(`Saved #${q.id} (${status}). That was the last question in this list.`);
     }
   } catch (err) {
-    $("#save").disabled = false;
     toast(`Not saved: ${err.message}`, true);
   }
 }
@@ -703,5 +761,5 @@ window.addEventListener("hashchange", route);
 loadQuestions()
   .then(route)
   .catch((err) => {
-    app().innerHTML = `<p class="empty">Could not load questions. ${esc(err.message)} Check that <code>uv run quiz_server.py</code> is running.</p>`;
+    app().innerHTML = `<p class="empty">Could not load questions. ${esc(err.message)} Check that <code>quiz_server.py</code> is running.</p>`;
   });

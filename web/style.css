@@ -309,6 +309,8 @@ kbd {
 .search input:focus, .search select:focus, .field input:focus, .field textarea:focus { border-color: var(--ink); outline: none; }
 
 .result-count { color: var(--muted); font-size: .9rem; margin: 0 0 .5rem; }
+.reset-all { color: var(--muted); font-size: .9rem; margin: 0 0 .5rem; }
+.reset-all:empty { display: none; }
 
 .qlist {
   list-style: none;
