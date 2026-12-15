@@ -50,7 +50,43 @@ The PDF, the original solutions and the scripts that built `questions.json` (Tex
 
 ## Deploying
 
-The app is one Python process with no dependencies, so any host that can run Python 3.12 works (a VM, a container, Render, Fly.io, Railway and so on).
+`quiz_server.py` is a WSGI app (`application`) with no dependencies. The server only reads files, so it is safe to put online. Test progress and question edits are kept in each visitor's own browser, so visitors never see or overwrite each other's work.
+
+### PythonAnywhere
+
+1. **Get the code.** Open a **Bash console** on PythonAnywhere and clone this branch:
+
+   ```bash
+   git clone -b feat/quiz-only https://github.com/500ping/aws-saa-c03-practice-questions.git
+   ```
+
+   For a private repository, use a GitHub personal access token in the URL, or upload `quiz_server.py`, `questions.json` and `web/` from the **Files** tab into one folder instead.
+
+2. **Create the web app.** On the **Web** tab, choose **Add a new web app** → **Manual configuration** (not Flask or Django) → **Python 3.12** or later.
+
+3. **Point it at the app.** Still on the Web tab, open the **WSGI configuration file** link. Replace everything in it with the following, using your own username:
+
+   ```python
+   import sys
+
+   path = "/home/YOUR_USERNAME/aws-saa-c03-practice-questions"
+   if path not in sys.path:
+       sys.path.insert(0, path)
+
+   from quiz_server import application  # noqa: E402
+   ```
+
+4. **Reload.** Press the green **Reload** button and open `https://YOUR_USERNAME.pythonanywhere.com`.
+
+Leave the virtualenv and static files sections empty; nothing needs installing, and the app serves `web/` itself. You can turn on **Force HTTPS** in the Security section of the Web tab.
+
+**Updating:** run `git pull` in the project folder from a Bash console, then press **Reload**. A changed `questions.json` is picked up on the next page load even without a reload.
+
+Free accounts have to click "Run until 3 months from today" on the Web tab every three months, or the site is switched off.
+
+### Anywhere else
+
+Any host that can run Python 3.12 works (a VM, a container, Render, Fly.io, Railway and so on). Either point a WSGI server such as gunicorn at `quiz_server:application`, or run the built-in server:
 
 ```bash
 python3 quiz_server.py --host 0.0.0.0
@@ -60,8 +96,6 @@ python3 quiz_server.py --host 0.0.0.0
 | --- | --- | --- | --- |
 | `--host` | `HOST` | `127.0.0.1` | Address to listen on. Use `0.0.0.0` on a server or in a container. |
 | `--port` | `PORT` | `8000` | Port to listen on. Most hosting platforms set `PORT` for you. |
-
-The server only reads files, so it is safe to put online. Test progress and question edits are kept in each visitor's own browser, so visitors never see or overwrite each other's work.
 
 ## Data format
 
